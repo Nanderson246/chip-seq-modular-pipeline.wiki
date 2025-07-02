@@ -141,9 +141,8 @@ Assesses consistency of peaks across replicates and pseudoreplicates.
 Covers conversion to final formats for visualization, downstream analysis, or submission.
 
 
-# ⚙️ Installation Guide"
 
-## 📦 Installation Overview
+## ⚙️ Installation Overview
 
 This guide explains how to set up the ChIP-seq Modular Analysis Pipeline using:
 
