@@ -611,8 +611,10 @@ modules/pipeline2/
 | `06_igv_snapshot.sh`                           | Generates IGV snapshots for peak visualization.                                                |
 |                                                |                                                                                                |
 
-> ⚠️ Note :06_igv_snapshot.sh is an extra module not yet adapted to the pipeline. This particular script produce to many snapshots if the user do not define the peaks based on their needs. ------------------------------------------------------------------------
 
+> ⚠️ Note: 06_igv_snapshot.sh is an extra module not yet adapted to the pipeline. This particular script produce to many snapshots if the user do not define the peaks based on their needs. 
+
+-----------------------------------------------------------------------
 ## 🗂 Analysis Folder Structure
 
 ```         
@@ -737,18 +739,14 @@ Without this file, the pipeline wouldn’t know how your samples relate to each 
 
 ### 🧬 Summary
 
-+-------------------------+------------------------------------------------------------+
-| Feature                 | Why it matters                                             |
-+=========================+============================================================+
-| **Automation**          | Removes manual handling of sample groups                   |
-+-------------------------+------------------------------------------------------------+
-| **Reproducibility**     | Ensures the same logic applies every time                  |
-+-------------------------+------------------------------------------------------------+
-| **Compatibility**       | Lets the pipeline work across diverse experimental designs |
-+-------------------------+------------------------------------------------------------+
-| **Quality control**     | Prevents broken analyses due to misannotated samples       |
-+-------------------------+------------------------------------------------------------+
+### 🧠 Why Metadata Matters
 
+| Feature             | Why it matters                                             |
+|---------------------|------------------------------------------------------------|
+| **Automation**      | Removes manual handling of sample groups                   |
+| **Reproducibility** | Ensures the same logic applies every time                  |
+| **Compatibility**   | Lets the pipeline work across diverse experimental designs |
+| **Quality control** | Prevents broken analyses due to misannotated samples       |
 
 
 # 🐳 Running  Docker"
