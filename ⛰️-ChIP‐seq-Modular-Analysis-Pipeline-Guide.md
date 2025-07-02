@@ -26,6 +26,7 @@ The package provide two dataset test from GEO dataset to test Hg38 and mm10 samp
 
 Information about these two GEO datasets is provided in the README.md file inside the examples/ folder. The pipeline1 is adapted to automatically download an SRR_Acc_List.txt if the list in the metadata folder. We also provide the mapping.tsv as example
 
+---
 
 ## 📚 Pipeline Components
 
@@ -140,7 +141,7 @@ Assesses consistency of peaks across replicates and pseudoreplicates.
 
 Covers conversion to final formats for visualization, downstream analysis, or submission.
 
-
+---
 
 ## ⚙️ Installation Overview
 
@@ -223,7 +224,7 @@ your-repo/
 ├── analysis/
 └── ...
 ```
-
+---
 
 # 🧬 Initial documents and reference setups"
 
@@ -282,6 +283,7 @@ bash modules/utils/setup_spikein_refs.sh dm6 /path/to/dm6.fa
 
 These scripts **must be run before alignment steps** in the pipeline to ensure all genome/spike references are available and indexed properly.
 
+---
 
 # Pipeline 1
 
@@ -419,8 +421,7 @@ results/Filtered$ tree
 └── Trimmed
 ```
 
-
-
+---
 
 # Pipeline 2
 
@@ -472,7 +473,6 @@ If the PRE_POSSIBLE_OUTCOME.tsv file is too large, the PDF will include only the
 
 👉 **hg38**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/hg38_Functional_Enrichment_Report_plots_only.pdf)  
 👉 **mm10**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/mm10_Functional_Enrichment_Report.pdf)
-
 
 
 ### 🚀 Usage: `run_pipeline2.sh`
@@ -641,7 +641,7 @@ analysis$ tree -L 1
     └── tmp_groups
 ```
 
-
+---
 ## 🗺️ Creating the `mapping.tsv` File (Metadata Table)
 
 The metadata file is crucial for automating sample grouping, identifying replicates, and selecting the appropriate peak caller.
@@ -748,6 +748,7 @@ Without this file, the pipeline wouldn’t know how your samples relate to each 
 | **Compatibility**   | Lets the pipeline work across diverse experimental designs |
 | **Quality control** | Prevents broken analyses due to misannotated samples       |
 
+---
 
 # 🐳 Running  Docker"
 
