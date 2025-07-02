@@ -7,46 +7,6 @@ This site provides a detailed manual for running and understanding the modular C
 
 ---
 
-## 📚 Sections
-
-- [Overview](overview.qmd)
-
-- [Pipeline 1: QC & Preprocessing](pipeline1.qmd)
-
-- [Pipeline 2: Peak Calling & Analysis](pipeline2.qmd)
-
-- [Metadata Guide](mapping.qmd)
-
-- [Docker Usage - Pipeline 1](docker_pipeline1.qmd)
-
-- [Docker Usage - Pipeline 2](docker_pipeline2.qmd)
-
-- [Unified Docker Guide](docker_guide.qmd)
-
-- [Conda Environment Setup](Conda.qmd)
-
-- [Software Requirements](software.qmd)
-
-- [Troubleshooting](troubleshooting.qmd)
-
-- [Citations](citations.qmd)
-
-- [License](license.qmd)
-
----
-
-## 🧪 Quick Start
-
-If you're eager to run the pipeline quickly, jump to:
-
-👉 [Quick Start Guide](overview.qmd#quick-start---requirements)
-
-Or explore the **Docker options** for portable setup:
-
-👉 [Docker Setup](docker_guide.qmd)
-
----
-
 ## 🧬 Overview
 
 This pipeline was developed and tested on Linux with POSIX-compliant behavior, macOS compatibility is not supported, If adjustments are needed for your system, you are free to modify the setup accordingly. This is the first version and still in beta test. However you can download and tested in your system as full package or use every modular script. The goal was to create a first Github project to establish Bioinformatic competence by the author.
@@ -181,8 +141,7 @@ Assesses consistency of peaks across replicates and pseudoreplicates.
 Covers conversion to final formats for visualization, downstream analysis, or submission.
 
 
-
-### ⚙️ Installation Guide"
+# ⚙️ Installation Guide"
 
 ## 📦 Installation Overview
 
@@ -283,11 +242,12 @@ If you encounter permission errors or missing dependencies, refer to [Troublesho
 
 
 ```
-### 🧬 Initial documents and reference setups"
+# 🧬 Initial documents and reference setups"
 
 ## 🔧 Utilities
 
 The following helper scripts are available in the `modules/utils/` directory for setup and validation:
+
 
 ### 🧬 `setup_reference.sh`
 
@@ -340,11 +300,11 @@ bash modules/utils/setup_spikein_refs.sh dm6 /path/to/dm6.fa
 These scripts **must be run before alignment steps** in the pipeline to ensure all genome/spike references are available and indexed properly.
 
 
-#### Pipeline1
+# Pipeline 1
 
-### 🔄 Pipeline 1: QC & Preprocessing Modules
+## 🔄 Pipeline 1: QC & Preprocessing Modules
 
-## 🧬 Supported Data Types
+### 🧬 Supported Data Types
 
 This pipeline is designed for **ChIP-seq** and **ATAC-seq** data preprocessing. It includes:
 
@@ -479,7 +439,7 @@ results/Filtered$ tree
 
 
 
-### Pipeline2
+# Pipeline 2
 
 ## 🔄 Pipeline 2: Peak Calling, Reproducibility, and Functional Annotation
 
@@ -488,7 +448,6 @@ Pipeline2 continues the analysis after preprocessing and alignment, performing r
 During the IDR evaluation, a series of QC analyses is performed, and an HTML/PDF report is generated and stored at:
 
 ```
-
 analysis/IDR\_Results/homer/IDR\_qc\_summary/
 
 ````
@@ -517,7 +476,7 @@ In addition to nearest-gene TSS annotation using HOMER, the pipeline performs **
 - KEGG pathways  
 - Reactome pathways  
 - g:Profiler (via the local `gprofiler2` R package)  
-- `clusterProfiler` and `org.*.eg.db` annotation databases for human and mouse
+- clusterProfiler  and org.*.eg.db annotation databases for human and mouse
 
 The final summary file `PRE_POSSIBLE_OUTCOME.tsv` integrates gene annotations across conditions, identifying **shared (intersection)** and **unique (condition-specific)** signals.
 
@@ -530,7 +489,6 @@ If the PRE_POSSIBLE_OUTCOME.tsv file is too large, the PDF will include only the
 
 👉 **hg38**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/hg38_Functional_Enrichment_Report_plots_only.pdf)  
 👉 **mm10**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/mm10_Functional_Enrichment_Report.pdf)
-
 
 
 
@@ -700,9 +658,7 @@ analysis$ tree -L 1
 
 
 
-# mapping
-
-title: "Preprocessing Modules"
+# Preprocessing Modules : Mapping.tsv (essential)
 
 ## 🗺️ Creating the `mapping.tsv` File (Metadata Table)
 
@@ -819,9 +775,7 @@ Without this file, the pipeline wouldn’t know how your samples relate to each 
 
 
 
-# docker pipeline1
-
-title: "🐳 Running Pipeline1 with Docker"
+# 🐳 Running  Docker"
 
 ## 🏃 Running Pipeline1 with Docker
 
@@ -884,13 +838,10 @@ docker run --rm \
 All outputs go into your local `results/` and `logs/` folders — no data is lost after the container exits.
 
 
-
-# docker pipeline2
-
-title: "🐳 Running Pipeline2 with Docker"
+# 🐳 Running Pipeline2 with Docker
 
 
-### 👷‍️⛏️ 1. Build the Docker Image
+## 👷‍️⛏️ 1. Build the Docker Image
 
 From the folder containing `Dockerfile.pipeline2`, run:
 
@@ -1001,14 +952,11 @@ chmod +x run.sh
 ```
 
 
-
-# docker guide
-
-title: " 🐳 Docker guide"
+# 🐳 Docker guide"
 
 Docker provides a reproducible, isolated environment for running the pipeline. Once the image is built, the entire analysis can be executed without requiring local software installations.
 
-### ⚙️ Running the Pipeline in Docker
+## ⚙️ Running the Pipeline in Docker
 
 Use the following command to launch the container:
 
@@ -1119,11 +1067,11 @@ BiocManager::install(c(
 ```
 
 
-## ⚙️ Software Requirements (Non-Docker Setup)
+# ⚙️ Software Requirements (Non-Docker Setup)
 
 While this pipeline is fully Docker-compatible, you can also run it natively by installing the required software through **🐍 Conda** and **📘 ℝ** .
 
-### 📁 Environment Files
+## 📁 Environment Files
 
 All environment setup files are located in:
 
@@ -1133,7 +1081,7 @@ env/
 ├── env_pipeline_r.R          # R script to install required R/Bioconductor packages
 ```
 
-### 🧪 Step 1: Create Conda Environment
+## 🧪 Step 1: Create Conda Environment
 
 Use the provided YAML file to create a clean Conda environment with all the command-line tools.
 
@@ -1142,7 +1090,7 @@ conda env create -f env/env_pipeline_base.yml
 conda activate chipseq_pipeline_base
 ```
 
-### 📦 Step 2: Install R and Bioconductor Packages
+## 📦 Step 2: Install R and Bioconductor Packages
 
 Once inside the conda environment, install the required R packages using:
 
@@ -1178,15 +1126,12 @@ Ensure these are available in your environment or adjust the relevant paths in t
 bash Copy Edit Dockerfile.pipeline1 Dockerfile.pipeline2 These show the exact installation process and can be adapted for manual setup if needed.
 
 
-# software
+# 🧰 Software Requirements (Non-Docker Setup)"
 
-title: " 🧰 Software Requirements (Non-Docker Setup)"
-
-## 🧰 Software Requirements (Non-Docker Setup)
 
 If you're running the pipeline without Docker, your system must have the following tools installed and available in your PATH — except for picard.jar and qualimap, which are already bundled in the pipeline under tools/ and should remain there.
 
-### 📦 Core Requirements
+## 📦 Core Requirements
 
 Install the following tools via your package manager (`apt`, `brew`, `conda`, etc.) or from source as needed:
 
@@ -1228,7 +1173,7 @@ Install the following tools via your package manager (`apt`, `brew`, `conda`, et
 | `yq`           | 4.0+              | YAML parsing and editing (Go-based) |
 +----------------+-------------------+-------------------------------------+
 
-### 📚 Required Python Packages
+## 📚 Required Python Packages
 
 Install with:
 
@@ -1236,11 +1181,11 @@ Install with:
 pip install numpy pandas pyyaml
 ```
 
-### 📚 Required R Packages
+## 📚 Required R Packages
 
 Your pipeline includes scripts that require the following **CRAN** and **Bioconductor** packages:
 
-#### From CRAN:
+### From CRAN:
 
 -   `dplyr`
 -   `ggplot2`
@@ -1252,7 +1197,7 @@ Your pipeline includes scripts that require the following **CRAN** and **Biocond
 -   `jsonlite`
 -   `httr`
 
-#### From Bioconductor:
+### From Bioconductor:
 
 -   `clusterProfiler`
 -   `enrichplot`
@@ -1274,10 +1219,7 @@ Your pipeline includes scripts that require the following **CRAN** and **Biocond
 
 
 
-# troubleshooting
-
-title: "Troubleshooting"
-❗ **Troubleshooting / FAQ"**
+##❗ **Troubleshooting / FAQ"**
 
 1.  🔍 Metadata Validation Fails
 
@@ -1290,10 +1232,7 @@ title: "Troubleshooting"
 5.  🛑 IDR Errors: NumPy or Missing Peaks 4.3 ⚠️ Docker Mount Issues
 
 
-
-# citations
-
-title: "📚 Tool Citations"
+## 📚 Tool Citations"
 
 We respectfully acknowledge the following software used in this pipeline:
 
