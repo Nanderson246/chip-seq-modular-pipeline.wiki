@@ -47,13 +47,6 @@ Or explore the **Docker options** for portable setup:
 
 ---
 
-
-
-
-# overview
-
-title: "Overview"
-
 ## 🧬 Overview
 
 This pipeline was developed and tested on Linux with POSIX-compliant behavior, macOS compatibility is not supported, If adjustments are needed for your system, you are free to modify the setup accordingly. This is the first version and still in beta test. However you can download and tested in your system as full package or use every modular script. The goal was to create a first Github project to establish Bioinformatic competence by the author.
@@ -189,10 +182,7 @@ Covers conversion to final formats for visualization, downstream analysis, or su
 
 
 
-
-# installation
-
-title: "⚙️ Installation Guide"
+### ⚙️ Installation Guide"
 
 ## 📦 Installation Overview
 
@@ -296,12 +286,8 @@ If you encounter permission errors or missing dependencies, refer to [Troublesho
 
 Let me know if you want to include a section for installing a local Conda environment (`environment.yml`) or a helper `install.sh`.
 ```
+### 🧬 Initial documents and reference setups"
 
-
-
-# reference setup
-
-title: "🧬 Initial documents and reference setups"
 ## 🔧 Utilities
 
 The following helper scripts are available in the `modules/utils/` directory for setup and validation:
@@ -359,10 +345,7 @@ These scripts **must be run before alignment steps** in the pipeline to ensure a
 Let me know if you’d like a Makefile target to wrap these commands for common genomes (e.g., hg38 + dm6).
 
 
-
-# pipeline1
-
-title: "🔄 Pipeline 1: QC & Preprocessing Modules"
+###Pipeline1
 
 ## 🔄 Pipeline 1: QC & Preprocessing Modules
 
@@ -462,47 +445,19 @@ bash run_pipeline1.sh --help
 
 ### 🔧 Modules
 
-```{r, echo=FALSE,  results='asis'}
-library(knitr)
-library(kableExtra)
-library(magrittr)
-modules <- data.frame(
-  Script = c(
-    "01_init_directories.sh",
-    "02_reference_check.sh",
-    "03_input_fetch.sh",
-    "04_fastqc_parallel.sh",
-    "05_Cutadapt_trimming_phix_parallel.sh",
-    "06_fastqc_trimmed_parallel.sh",
-    "07_spike_detect.sh",
-    "08_alignment_bwa_spike.sh",
-    "09_readgroups_add.sh",
-    "10_bam_cleaning.sh",
-    "11_Renaming_bam.sh"
-  ),
-  Purpose = c(
-    "Creates necessary directory structure.",
-    "Validates presence of genome reference files.",
-    "Fetches and decompresses user-supplied FASTQ files.",
-    "Runs FastQC and generates quality reports.",
-    "Trims adapters and low-quality bases using Cutadapt.",
-    "Runs FastQC on trimmed reads.",
-    "Detects exogenous spike-in if not provided.",
-    "Aligns reads using BWA and checks spike content.",
-    "Adds read group metadata using Picard.",
-    "Cleans and indexes BAMs; performs spike-in QC.",
-    "Renames BAMs using mapping.tsv for grouping."
-  )
-)
-
-table<- kable(modules, 
-      format = "markdown",
-      caption = "<strong>🔧 Modules Overview</strong>",
-      align = c("l", "l")) %>%
-  kable_styling(bootstrap_options = c("striped", "hover"),    full_width = FALSE)
-table
-
-```
+| Script                            | Purpose                                                     |
+|-----------------------------------|-------------------------------------------------------------|
+| 01_init_directories.sh           | Creates necessary directory structure.                      |
+| 02_reference_check.sh            | Validates presence of genome reference files.               |
+| 03_input_fetch.sh                | Fetches and decompresses user-supplied FASTQ files.         |
+| 04_fastqc_parallel.sh            | Runs FastQC and generates quality reports.                  |
+| 05_Cutadapt_trimming_phix_parallel.sh | Trims adapters and low-quality bases using Cutadapt.   |
+| 06_fastqc_trimmed_parallel.sh    | Runs FastQC on trimmed reads.                               |
+| 07_spike_detect.sh               | Detects exogenous spike-in if not provided.                 |
+| 08_alignment_bwa_spike.sh        | Aligns reads using BWA and checks spike content.            |
+| 09_readgroups_add.sh             | Adds read group metadata using Picard.                      |
+| 10_bam_cleaning.sh               | Cleans and indexes BAMs; performs spike-in QC.              |
+| 11_Renaming_bam.sh               | Renames BAMs using mapping.tsv for grouping.                |
 
 ### 📁 Output Folders
 
@@ -530,9 +485,9 @@ results/Filtered$ tree
 
 
 
-# pipeline2
+### Pipeline2
 
-title: "🔄 Pipeline 2: Peak Calling, Reproducibility, and Functional Annotation"
+## 🔄 Pipeline 2: Peak Calling, Reproducibility, and Functional Annotation
 
 Pipeline2 continues the analysis after preprocessing and alignment, performing replicate QC, peak calling, and reproducibility evaluation via IDR. It supports both MACS3 and HOMER peak callers, with outputs from both individual and pooled replicates.
 
