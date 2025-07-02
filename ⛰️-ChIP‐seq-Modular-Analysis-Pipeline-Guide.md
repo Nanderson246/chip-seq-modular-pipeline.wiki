@@ -281,10 +281,7 @@ your-repo/
 
 If you encounter permission errors or missing dependencies, refer to [Troubleshooting](troubleshooting.qmd).
 
-```
 
-
-Let me know if you want to include a section for installing a local Conda environment (`environment.yml`) or a helper `install.sh`.
 ```
 ### 🧬 Initial documents and reference setups"
 
@@ -342,12 +339,10 @@ bash modules/utils/setup_spikein_refs.sh dm6 /path/to/dm6.fa
 
 These scripts **must be run before alignment steps** in the pipeline to ensure all genome/spike references are available and indexed properly.
 
-Let me know if you’d like a Makefile target to wrap these commands for common genomes (e.g., hg38 + dm6).
 
+#### Pipeline1
 
-###Pipeline1
-
-## 🔄 Pipeline 1: QC & Preprocessing Modules
+### 🔄 Pipeline 1: QC & Preprocessing Modules
 
 ## 🧬 Supported Data Types
 
@@ -363,7 +358,6 @@ This pipeline is designed for **ChIP-seq** and **ATAC-seq** data preprocessing. 
 By supporting these steps, the pipeline ensures high-quality, reproducible inputs for downstream peak calling or chromatin accessibility analysis.
 
 > 🔁 While optimized for ChIP-seq, the pipeline is fully compatible with ATAC-seq experiments.
-
 
 
 Scripts: `01_init_directories.sh` to `11_Renaming_bam.sh`
