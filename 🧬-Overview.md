@@ -18,7 +18,9 @@ To run this pipeline you will need to have your paired fastq.gz samples in the s
 
 The package provide two dataset test from GEO dataset to test Hg38 and mm10 samples.
 
-Information about these two GEO datasets is provided in the README.md file inside the examples/ folder. The pipeline1 is adapted to automatically download an SRR_Acc_List.txt if the list in the metadata folder. We also provide the mapping.tsv as example
+Information about these two GEO datasets is provided in the README.md file inside the examples/ folder. 
+The pipeline1 is adapted to automatically download an SRR_Acc_List.txt if the list is in the metadata folder. 
+We also provide the mapping.tsv as example
 
 ------------------------------------------------------------------------
 
