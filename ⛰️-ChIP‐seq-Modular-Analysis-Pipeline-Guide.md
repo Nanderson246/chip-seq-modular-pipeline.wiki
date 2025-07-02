@@ -148,9 +148,8 @@ Covers conversion to final formats for visualization, downstream analysis, or su
 This guide explains how to set up the ChIP-seq Modular Analysis Pipeline using:
 
 - ✅ Git clone (recommended)
-- 📁 `.tar.gz` or `.zip` archive download
-- 🐳 Docker (see [Docker Guide](docker_guide.qmd))
-- 🧪 Conda environments (see [Conda Setup](Conda.qmd))
+- 🐳 Docker 
+- 🧪 Conda environments 
 
 
 ## 📂 Option 1: Clone from GitHub
@@ -1104,7 +1103,7 @@ This script will:
 -   Install them as needed
 -   Load the correct annotation packages for both human (hg38) and mouse (mm10) genomes
 
-### 🧰 Tool Dependencies
+## 🧰 Tool Dependencies
 
 Some tools like `picard.jar` and `qualimap` are **not installed via Conda** but are required. These are bundled inside the pipeline under:
 
@@ -1126,7 +1125,7 @@ Ensure these are available in your environment or adjust the relevant paths in t
 bash Copy Edit Dockerfile.pipeline1 Dockerfile.pipeline2 These show the exact installation process and can be adapted for manual setup if needed.
 
 
-# 🧰 Software Requirements (Non-Docker Setup)"
+## 🧰 Software Requirements (Non-Docker Setup)"
 
 
 If you're running the pipeline without Docker, your system must have the following tools installed and available in your PATH — except for picard.jar and qualimap, which are already bundled in the pipeline under tools/ and should remain there.
