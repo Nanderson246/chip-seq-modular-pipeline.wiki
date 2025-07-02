@@ -322,7 +322,6 @@ modules/pipeline1\$ tree .
 ├── 10_plot_spike_qc_summary.R 
 └── 11_Renaming_bam.sh
 ```
-Great structure! Given the flow of your Quarto document, the best place to add the **usage documentation** for `run_pipeline1.sh` would be **after** the `## 🧬 Supported Data Types` section and **before** the `### 🔧 Modules` section.
 
 This keeps your document logically organized:
 
