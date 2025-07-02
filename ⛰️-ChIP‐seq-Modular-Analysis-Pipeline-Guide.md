@@ -1164,8 +1164,9 @@ Your pipeline includes scripts that require the following **CRAN** and **Biocond
 -   `docker` (if you'd like to use pre-built containers)
 
 
+___________________________________________________________________________________________________________
+#❗ **Troubleshooting / FAQ"**
 
-##❗ **Troubleshooting / FAQ"**
 
 1.  🔍 Metadata Validation Fails
 
@@ -1176,6 +1177,8 @@ Your pipeline includes scripts that require the following **CRAN** and **Biocond
 4.  🔍 Metadata Validation Fails
 
 5.  🛑 IDR Errors: NumPy or Missing Peaks 4.3 ⚠️ Docker Mount Issues
+
+
 
 
 ## 📚 Tool Citations"
@@ -1202,7 +1205,7 @@ And others listed in the software requirements section above.
 
 # license
 
-title: "📄 MIT License"
+### 📄 MIT License"
 
 MIT License
 ============
