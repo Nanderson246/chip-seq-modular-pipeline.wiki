@@ -557,13 +557,13 @@ The report includes and are in HTML and pdf format:
 
 ### 📎 Example Reports
 
-👉 **hg38**: [📎 View report (PDF)](files/hg38_idr_report.pdf)  
-👉 **mm10**: [📎 View report (PDF)](files/mm10_idr_report.pdf)
+👉 **hg38**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/hg38_idr_report.pdf)  
+👉 **mm10**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/mm10_idr_report.pdf)
 
 In addition to nearest-gene TSS annotation using HOMER, the pipeline performs **functional enrichment analysis entirely locally** — without relying on online services. Enrichment is based on:
 
 
--   Gene Ontology (GO): Biological Process (BP), Cellular Component (CC), Molecular Function (MF)
+- Gene Ontology (GO): Biological Process (BP), Cellular Component (CC), Molecular Function (MF)
 - Gene Ontology (GO): BP, CC, MF  
 - KEGG pathways  
 - Reactome pathways  
@@ -579,8 +579,8 @@ If the PRE_POSSIBLE_OUTCOME.tsv file is too large, the PDF will include only the
 
 ### 📎 Example Reports
 
-👉 **hg38**: [📎 View report (PDF)](files/hg38_Functional_Enrichment_Report_plots_only.pdf)  
-👉 **mm10**: [📎 View report (PDF)](files/mm10_Functional_Enrichment_Report.pdf)
+👉 **hg38**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/hg38_Functional_Enrichment_Report_plots_only.pdf)  
+👉 **mm10**: [📎 View report (PDF)](https://github.com/Nanderson246/chip-seq-modular-pipeline/blob/master/content/files/mm10_Functional_Enrichment_Report.pdf)
 
 
 
