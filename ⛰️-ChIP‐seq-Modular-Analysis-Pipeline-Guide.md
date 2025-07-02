@@ -226,21 +226,6 @@ your-repo/
 ```
 
 
-## 📚 Related Setup Pages
-
-* 📦 [Reference Setup](reference_setup.qmd)
-* 🧬 [Metadata & Mapping Format](mapping.qmd)
-* 🔧 [Software Requirements](software.qmd)
-* 🐳 [Docker Setup](docker_guide.qmd)
-* 🧪 [Conda Environment](Conda.qmd)
-
-
-## 📝 Notes
-
-If you encounter permission errors or missing dependencies, refer to [Troubleshooting](troubleshooting.qmd).
-
-
-```
 # 🧬 Initial documents and reference setups"
 
 ## 🔧 Utilities
