@@ -640,9 +640,6 @@ analysis$ tree -L 1
 ```
 
 
-
-# Preprocessing Modules : Mapping.tsv (essential)
-
 ## 🗺️ Creating the `mapping.tsv` File (Metadata Table)
 
 The metadata file is crucial for automating sample grouping, identifying replicates, and selecting the appropriate peak caller.
@@ -651,21 +648,17 @@ The metadata file is crucial for automating sample grouping, identifying replica
 
 ### ✅ Required Columns
 
-+---------------+---------------------------------------+-------------------+
+### 🧬 Sample Metadata Table
+
 | Column        | Description                           | Example           |
-+===============+=======================================+===================+
+|---------------|---------------------------------------|-------------------|
 | `Sample_ID`   | Unique ID matching FASTQ or BAM files | `SRR123456`       |
-+---------------+---------------------------------------+-------------------+
 | `Instrument`  | Sequencing instrument or platform     | `Illumina`        |
-+---------------+---------------------------------------+-------------------+
 | `Sample_Type` | `ChIP`, `Input`, `IgG`, `Mock`, etc.  | `ChIP`            |
-+---------------+---------------------------------------+-------------------+
 | `Condition`   | Experimental condition or group       | `Treated`, `WT`   |
-+---------------+---------------------------------------+-------------------+
 | `Replicate`   | Replicate number (`1`, `2`, `3`, ...) | `1`               |
-+---------------+---------------------------------------+-------------------+
 | `Target`      | Transcription factor or histone mark  | `H3K27ac`, `CTCF` |
-+---------------+---------------------------------------+-------------------+
+
 
 ### 📝 Optional Columns
 
