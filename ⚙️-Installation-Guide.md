@@ -1,6 +1,3 @@
----
-title: "⚙️ Installation Guide"
----
 
 ## 📦 Installation Overview
 
