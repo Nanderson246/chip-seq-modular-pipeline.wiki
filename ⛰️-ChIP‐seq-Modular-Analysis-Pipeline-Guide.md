@@ -945,31 +945,180 @@ To give Docker access to your files, bind-mount these folders:
 | `$PWD/assets`          | `/pipeline2/assets`    | Contains image icons for the IDR report. Can be changed by user |
 
 
-### 🏃 4. Run the Pipeline
+## 🧪 What Is Pipeline2?
 
-Example command:
+Pipeline2 is the second part of the ChIP-seq modular system. It performs:
 
-``` bash
-docker run --rm \
-  -v "$PWD:/pipeline2" \
-  -v "$PWD/Reference:/pipeline2/Reference" \
-  -v "$PWD/metadata:/pipeline2/metadata" \
-  -v "$PWD/templates:/pipeline2/templates" \
-  -v "$PWD/logs:/pipeline2/logs" \
-  -v "$PWD/analysis:/pipeline2/analysis" \
-  -w /pipeline2 \
-  pipeline2-image \
-  bash run_pipeline2.sh --caller macs3 -genome mm10
+- Peak calling (`MACS3` or `HOMER`)
+- Reproducibility analysis (`IDR`)
+- Annotation and final reporting
+
+It is designed to consume output from **Pipeline1** (`analysis/`) and produce final results in `results/`.
+
+---
+
+## ✅ Requirements
+
+- Docker installed (`docker --version`)
+- Pipeline image built (see below)
+- Directory structure including:
+
 ```
 
+Reference/         # Genome references
+metadata/          # Sample and group mapping
+templates/         # Configuration files
+analysis/          # Output from pipeline1
+results/           # New output
+tools/, assets/    # Utility scripts and helper data
+modules/           # Contains pipeline2 logic
 
-### 📦 5. Output Files
+````
+------------------------------------------------------------------------
 
-After running, the results will be in:
+### 📁 2. Project Structure
 
--   `analysis/` — contains pipeline outputs and QC summaries
--   `logs/` — contains module-specific logs
--   `metadata/mapping_filtered_IDR.tsv` — filtered metadata after validation
+A typical folder layout:
+
+```         
+your_project/
+├── run_pipeline2.sh
+├── modules/
+│   └── pipeline2/
+├── metadata/
+├── Reference/
+├── templates/
+├── logs/
+├── analysis/           # Will be populated by the pipeline
+```
+
+Ensure all these folders exist, especially `Reference/`, `metadata/`, and `modules/`.
+
+------------------------------------------------------------------------
+---
+
+## 🏗️ Build the Docker Image
+
+From your project root:
+
+```bash
+docker build -f Docker/Dockerfile.pipeline2 -t pipeline2-test .
+````
+
+This command builds a Docker image using your latest `Dockerfile.pipeline2`.
+
+---
+
+## 📁 Folder Mounts Summary
+
+| Host Folder  | Container Path    | Purpose                     |
+| ------------ | ----------------- | --------------------------- |
+| `analysis/`  | `/data/analysis`  | Input from pipeline1        |
+| `results/`   | `/data/results`   | Output from pipeline2       |
+| `Reference/` | `/data/Reference` | Genome references           |
+| `metadata/`  | `/data/metadata`  | Metadata and mapping        |
+| `templates/` | `/data/templates` | Pipeline configuration      |
+| `modules/`   | `/data/modules`   | Contains pipeline2 logic    |
+| `assets/`    | `/data/assets`    | Visual assets and icons     |
+| `tools/`     | `/pipeline/tools` | Custom scripts and binaries |
+
+---
+
+## ▶️ Run With Default Options
+
+```bash
+docker run --rm -it \
+  -v "$PWD/analysis:/data/analysis" \
+  -v "$PWD/results:/data/results" \
+  -v "$PWD/Reference:/data/Reference" \
+  -v "$PWD/metadata:/data/metadata" \
+  -v "$PWD/templates:/data/templates" \
+  -v "$PWD/modules:/data/modules" \
+  -v "$PWD/assets:/data/assets" \
+  -v "$PWD/tools:/pipeline/tools" \
+  pipeline2-test \
+  bash run_pipeline2.sh --caller homer --genome hg38
+```
+
+---
+
+## ⚙️ Full Example With Options
+
+```bash
+docker run --rm -it \
+  -v "$PWD/analysis:/data/analysis" \
+  -v "$PWD/results:/data/results" \
+  -v "$PWD/Reference:/data/Reference" \
+  -v "$PWD/metadata:/data/metadata" \
+  -v "$PWD/templates:/data/templates" \
+  -v "$PWD/modules:/data/modules" \
+  -v "$PWD/assets:/data/assets" \
+  -v "$PWD/tools:/pipeline/tools" \
+  pipeline2-test \
+  bash run_pipeline2.sh \
+    --caller macs3 \
+    --genome mm10 \
+    -t 8 \
+    -m metadata/mapping.tsv \
+    -f true \
+    -c spearman
+```
+
+> ✅ `--caller`: choose `macs3` or `homer`
+> ✅ `-t`: number of threads
+> ✅ `-f`: filtering enabled (`true`/`false`)
+> ✅ `-c`: correlation method
+
+---
+
+## 🔍 Dry Run Mode
+
+If your pipeline supports `--dry-run`, test like this:
+
+```bash
+bash run_pipeline2.sh --caller homer --dry-run
+```
+
+Inside Docker:
+
+```bash
+docker run --rm -it pipeline2-test
+cd /pipeline && bash run_pipeline2.sh --dry-run
+```
+
+---
+
+## 📂 Output
+
+| Folder      | Description                                |
+| ----------- | ------------------------------------------ |
+| `results/`  | Final peak files, reports, plots           |
+| `analysis/` | Used from pipeline1 as source input        |
+| `logs/`     | Per-module logs (optional, if implemented) |
+
+---
+
+## 🧼 Troubleshooting
+
+* Make sure your Docker mounts point to actual directories (`ls` to verify).
+* Try running Docker without volumes first to debug logic:
+
+  ```bash
+  docker run --rm -it pipeline2-test
+  bash run_pipeline2.sh --caller homer
+  ```
+
+---
+
+## ✅ Next Steps
+
+You can now:
+
+* Validate outputs in `results/`
+* View filtered metadata in `metadata/mapping_filtered.tsv`
+* Optionally generate a downstream report or visualizations
+
+---
 
 
 ### 🛠️️️ 6. Optional: Helper Shell Script
@@ -978,15 +1127,16 @@ Create a script like `run.sh`:
 
 ``` bash
 #!/bin/bash
-docker run --rm \
-  -v "$PWD:/pipeline2" \
-  -v "$PWD/Reference:/pipeline2/Reference" \
-  -v "$PWD/metadata:/pipeline2/metadata" \
-  -v "$PWD/templates:/pipeline2/templates" \
-  -v "$PWD/logs:/pipeline2/logs" \
-  -v "$PWD/analysis:/pipeline2/analysis" \
-  -w /pipeline2 \
-  pipeline2-image \
+docker run --rm -it \
+  -v "$PWD/analysis:/data/analysis" \
+  -v "$PWD/results:/data/results" \
+  -v "$PWD/Reference:/data/Reference" \
+  -v "$PWD/metadata:/data/metadata" \
+  -v "$PWD/templates:/data/templates" \
+  -v "$PWD/modules:/data/modules" \
+  -v "$PWD/assets:/data/assets" \
+  -v "$PWD/tools:/pipeline/tools" \
+  pipeline2-test \
   bash run_pipeline2.sh "$@"
 ```
 
@@ -997,57 +1147,6 @@ chmod +x run.sh
 ./run.sh --caller homer -genome mm10
 ```
 
-
-# 🐳 Docker guide"
-
-Docker provides a reproducible, isolated environment for running the pipeline. Once the image is built, the entire analysis can be executed without requiring local software installations.
-
-## ⚙️ Running the Pipeline in Docker
-
-Use the following command to launch the container:
-
-```bash
-docker run -v "$PWD:/pipeline2" -w /pipeline2 pipeline2-image \
-  bash run_pipeline2.sh [options]
-```
-
-This command:
-
-- Mounts your current directory (`$PWD`) into the container at `/pipeline2`
-- Sets `/pipeline2` as the working directory
-- Executes the pipeline script inside the container
-
-### 📁 Project Structure Inside the Container
-
-Your pipeline files are accessible under:
-
-```
-/pipeline2/
-├── run_pipeline2.sh
-├── modules/pipeline2/
-├── metadata/
-├── Reference/
-├── logs/
-├── analysis/
-```
-
-Relative paths like `modules/pipeline2/04_run_idr.sh` will resolve correctly.
-
-
-### 🔗 Docker Command Summary
-
-| Step              | Command                                                                 |
-|-------------------|-------------------------------------------------------------------------|
-| **Build image**   | `docker build -f Dockerfile.pipeline2 -t pipeline2-image .`             |
-| **Run pipeline**  | `docker run -v "$PWD:/pipeline2" -w /pipeline2 pipeline2-image ...`     |
-| **View results**  | Check output files in your local `analysis/` and `logs/` directories    |
-
-
-For advanced options or troubleshooting, refer to the main documentation or contact the maintainers.
-
-
-
-# Conda
 
 title: "🐍 Core enviroment:conda"
 
