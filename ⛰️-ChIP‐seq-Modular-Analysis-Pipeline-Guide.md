@@ -124,6 +124,24 @@ bash
     pip install . --break-system-packages && \
     rm -rf /opt/idr-2.0.4.2 /opt/2.0.4.2.tar.gz
 ```
+or
+```
+bash
+# 1. Go to a temp or working folder
+cd /path/to/some/tempdir
+
+# 2. Download the tarball
+wget https://github.com/kundajelab/idr/archive/refs/tags/2.0.4.2.tar.gz
+
+# 3. Extract it
+tar -xvzf 2.0.4.2.tar.gz
+
+# 4. Apply the numpy.int patch
+sed -i 's/numpy.int/int/g' idr-2.0.4.2/idr/idr.py
+
+# 5. Install using pip from the root (where setup.py is)
+pip install ./idr-2.0.4.2
+```
 Adjustments of this IDR patch are also done in the dockerfile.pipeline1
 
 ```
