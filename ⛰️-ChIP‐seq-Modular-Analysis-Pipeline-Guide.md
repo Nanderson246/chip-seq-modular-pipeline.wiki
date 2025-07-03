@@ -124,6 +124,11 @@ bash
     pip install . --break-system-packages && \
     rm -rf /opt/idr-2.0.4.2 /opt/2.0.4.2.tar.gz
 ```
+Adjustments of this IDR patch are also done in the dockerfile.pipeline1
+
+```
+bash
+
 
 **Outputs:**
 
@@ -755,57 +760,119 @@ Without this file, the pipeline wouldn’t know how your samples relate to each 
 
 🐳 Docker Usage Guide
 
-This guide explains **how to build and run** the ChIP-seq processing pipeline using Docker. It is designed for users at all levels, including beginners.
+This guide shows you how to **build and run** the containerized version of Pipeline 1 using Docker. It is written for beginners and advanced users alike, and assumes you are working inside the root of the project (`chip-seq-modular-pipeline/`).
 
-While the original pipeline was created to work directly in Host-based installation, the pipeline can be used with docker containers and mounting the required folder needed for the package This pipeline is fully containerized and can be run with a single Docker command. Below is the recommended usage to **preserve outputs**, access your own data, and avoid re-downloading references.
+---
 
+## ✅ Prerequisites
 
-### 🔧 Docker Requirements
+Make sure you have:
 
--   Docker installed and working (`docker --version`)
+- Docker installed (`docker --version`)
+- Terminal open in the root of your project
+- The following folders either present or mountable:
 
--   Your working directory should contain:
+  - `samples/` – input FASTQs (or NCBI download list)
+  - `Reference/` – genome and annotation files
+  - `SpikeinReference/` – optional spike-in configuration
+  - `metadata/` – sample metadata (`mapping.tsv`)
+  - `templates/`, `adapters/`, `modules/`, `assets/`
+  - `results/`, `analysis/` – output directories
 
-    -   `Reference/` — genome files (e.g. `hg38`, `mm10`, etc.)
-    -   `metadata/` — sample sheet (`SRR_Acc_List.txt`, etc.)
-    -   `samples/` — (optional) pre-existing FASTQs
-    -   `results/` — (created if missing) final output goes here
-    -   `logs/` — (created if missing) all logs go here
+If `results/` or `analysis/` don't exist, Docker will create them.
 
+---
 
-### 🧪 Run Command (Example)
+## 🛠️ Step 1: Build the Docker Image
 
-``` bash
-docker run --rm \
-  -v "$PWD/Reference":/pipeline/Reference \
-  -v "$PWD/SpikeinReference":/pipeline/SpikeinReference \
-  -v "$PWD/metadata":/pipeline/metadata \
-  -v "$PWD/samples":/pipeline/samples \
-  -v "$PWD/results":/pipeline/results \
-  -v "$PWD/logs":/pipeline/logs \
-  -v "$PWD/logs":/pipeline/assets \
-  pipeline1:latest -t 4 -r mm10 -a tn5_truseq
+Run this from the project root:
+
+```bash
+docker build -f Docker/Dockerfile.pipeline1 -t pipeline1-test .
 ```
 
+---
 
-### 📝 Explanation
+## ▶️ Step 2: Run with Defaults
 
-### 🐳 Common Docker Options for the Pipeline
+This runs `run_pipeline1.sh` with its default settings:
 
-| Option                  | Description                                         |
-|-------------------------|-----------------------------------------------------|
-| `--rm`                  | Removes container after run                         |
-| `-v <host>:<container>` | Mounts folders into container                       |
-| `-t 4`                  | Number of threads                                   |
-| `-r mm10`               | Reference genome (`hg38`, `mm10`, etc.)             |
-| `-a tn5_truseq`         | Adapter type (should match what's in your pipeline) |
-| `pipeline1:latest`      | Docker image name                                   |
+```bash
+docker run --rm -it \
+  -v "$PWD/samples:/pipeline/samples" \
+  -v "$PWD/Reference:/pipeline/Reference" \
+  -v "$PWD/SpikeinReference:/pipeline/SpikeinReference" \
+  -v "$PWD/metadata:/pipeline/metadata" \
+  -v "$PWD/templates:/pipeline/templates" \
+  -v "$PWD/adapters:/pipeline/adapters" \
+  -v "$PWD/assets:/pipeline/assets" \
+  -v "$PWD/modules:/pipeline/modules" \
+  -v "$PWD/results:/pipeline/results" \
+  -v "$PWD/analysis:/pipeline/analysis" \
+  pipeline1-test bash run_pipeline1.sh
+```
 
+---
 
+## ⚙️ Step 3: Run with Custom Options
 
-### 📂 Output
+You can pass flags like this:
 
-All outputs go into your local `results/` and `logs/` folders — no data is lost after the container exits.
+```bash
+docker run --rm -it \
+  -v "$PWD/samples:/pipeline/samples" \
+  -v "$PWD/Reference:/pipeline/Reference" \
+  -v "$PWD/SpikeinReference:/pipeline/SpikeinReference" \
+  -v "$PWD/metadata:/pipeline/metadata" \
+  -v "$PWD/templates:/pipeline/templates" \
+  -v "$PWD/adapters:/pipeline/adapters" \
+  -v "$PWD/assets:/pipeline/assets" \
+  -v "$PWD/modules:/pipeline/modules" \
+  -v "$PWD/results:/pipeline/results" \
+  -v "$PWD/analysis:/pipeline/analysis" \
+  pipeline1-test bash run_pipeline1.sh \
+    -t 8 \
+    -r mm10 \
+    -a tn5_nextera \
+    -p IONTORRENT \
+    -m metadata/mapping.tsv \
+    -f csv
+```
+
+---
+
+## 🛠️ Notes
+
+- `--rm` removes the container when done.
+- `-v host:container` mounts a folder from your computer into the container.
+- `run_pipeline1.sh` accepts the following options:
+
+  | Flag  | Description                      |
+  |-------|----------------------------------|
+  | `-t`  | Number of threads (default: 4)   |
+  | `-r`  | Reference genome (`hg38`, `mm10`)|
+  | `-a`  | Adapter profile name             |
+  | `-p`  | Platform (e.g., ILLUMINA)        |
+  | `-m`  | Path to metadata file            |
+  | `-f`  | Report format (csv, tsv, human)  |
+
+---
+
+## 🔧 Debugging / Interactive Mode
+
+To debug manually:
+
+```bash
+docker run --rm -it pipeline1-test
+```
+
+Then inside the container:
+
+```bash
+bash run_pipeline1.sh -t 4 -r hg38
+```
+
+---
 
 
 # 🐳 Running Pipeline2 with Docker
